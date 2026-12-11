@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Gráficas que genera manipulabilidad_fuerza.py al ejecutarlo
+codigo/Grafica_*.png
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

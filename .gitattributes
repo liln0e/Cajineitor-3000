@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pdf binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary
+# El URDF se genera con yaml2urdf.py a partir de robot.yaml
+*.urdf linguist-generated

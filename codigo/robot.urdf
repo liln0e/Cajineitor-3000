@@ -1,0 +1,170 @@
+<?xml version="1.0" ?>
+<robot name="cajineitor_3000">
+  <link name="base_fija">
+    <visual>
+      <origin xyz="0 0 0.35" rpy="0 0 0"/>
+      <geometry>
+        <box size="3.0 0.5 0.5"/>
+      </geometry>
+      <material name="Grey">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="base_movil">
+    <visual>
+      <origin xyz="0 0 0.35" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.7 0.7 0.7"/>
+      </geometry>
+      <material name="Blue">
+        <color rgba="0.0 0.0 1.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="base_circular">
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.2" length="0.1"/>
+      </geometry>
+      <material name="Red">
+        <color rgba="1.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="articulacion_1">
+    <visual>
+      <origin xyz="0 0 0.25" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.15" length="0.5"/>
+      </geometry>
+      <material name="Yellow">
+        <color rgba="1.0 1.0 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="articulacion_2">
+    <visual>
+      <origin xyz="0 0 0.25" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.5"/>
+      </geometry>
+      <material name="Green">
+        <color rgba="0.0 1.0 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="articulacion_3">
+    <visual>
+      <origin xyz="0 0 0.25" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.5"/>
+      </geometry>
+      <material name="Purple">
+        <color rgba="0.5 0.0 0.5 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="articulacion_4">
+    <visual>
+      <origin xyz="0 0 0.25" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.5"/>
+      </geometry>
+      <material name="Orange">
+        <color rgba="1.0 0.65 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="pinza">
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.2 0.2 0.1"/>
+      </geometry>
+      <material name="White">
+        <color rgba="1.0 1.0 1.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="gancho_derecho">
+    <visual>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.02 0.2"/>
+      </geometry>
+      <material name="Black">
+        <color rgba="0.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <link name="gancho_izquierdo">
+    <visual>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.02 0.2"/>
+      </geometry>
+      <material name="Black">
+        <color rgba="0.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="base_fija_to_base_movil" type="prismatic">
+    <parent link="base_fija"/>
+    <child link="base_movil"/>
+    <origin xyz="-1.15 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="2.3" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="base_movil_to_base_circular" type="revolute">
+    <parent link="base_movil"/>
+    <child link="base_circular"/>
+    <origin xyz="0 0 0.7" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="base_circular_to_articulacion_1" type="fixed">
+    <parent link="base_circular"/>
+    <child link="articulacion_1"/>
+    <origin xyz="0 0 0.1" rpy="0 0 0"/>
+  </joint>
+  <joint name="articulacion_1_to_articulacion_2" type="prismatic">
+    <parent link="articulacion_1"/>
+    <child link="articulacion_2"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.5" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="articulacion_2_to_articulacion_3" type="revolute">
+    <parent link="articulacion_2"/>
+    <child link="articulacion_3"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="articulacion_3_to_articulacion_4" type="revolute">
+    <parent link="articulacion_3"/>
+    <child link="articulacion_4"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="articulacion_4_to_pinza" type="revolute">
+    <parent link="articulacion_4"/>
+    <child link="pinza"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="100" velocity="1.0"/>
+  </joint>
+  <joint name="pinza_to_gancho_derecho" type="fixed">
+    <parent link="pinza"/>
+    <child link="gancho_derecho"/>
+    <origin xyz="0.1 0 0.05" rpy="0 0 0"/>
+  </joint>
+  <joint name="pinza_to_gancho_izquierdo" type="fixed">
+    <parent link="pinza"/>
+    <child link="gancho_izquierdo"/>
+    <origin xyz="-0.1 0 0.05" rpy="0 0 0"/>
+  </joint>
+</robot>
