@@ -7,7 +7,7 @@
 <p align="center">
   <b>Robot manipulador PRPRRR de 6 grados de libertad para mover cajas en almacenes</b><br>
   Grado en Robótica · Escola Politécnica Superior de Enxeñaría (EPSE) · USC<br>
-  Asignatura: <a href="https://www.usc.gal/es/estudios/grados/ingenieria-arquitectura/grado-robotica-2a-edicion/20262027/fisica-ii-19943-19039-11-105693">Física II</a> (curso 2023/2024)
+  Asignatura: <a href="https://www.usc.gal/es/estudios/grados/ingenieria-arquitectura/grado-robotica-2a-edicion/20262027/fisica-ii-19943-19039-11-105693">Física II</a>
 </p>
 
 <div align="center">
