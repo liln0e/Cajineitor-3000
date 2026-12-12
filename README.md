@@ -1,4 +1,13 @@
-# Cajineitor 3000
+<p align="center">
+  <img src="assets/banner.svg" alt="Cajineitor 3000: robot manipulador de 6 GDL para almacenes" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/F%C3%ADsica_II-2023%2F24-9d4edd" alt="Física II, curso 2023/24">
+  <img src="https://img.shields.io/badge/equipo-2_personas-c77dff" alt="Equipo de 2 personas">
+  <img src="https://img.shields.io/badge/Python-URDF-ff7ab6" alt="Python y URDF">
+  <img src="https://img.shields.io/badge/licencia-MIT-5a2d82" alt="Licencia MIT">
+</p>
 
 <p align="center">
   <img src="assets/render_caja.png" alt="Render del Cajineitor 3000 junto a una caja" width="560">
@@ -7,7 +16,7 @@
 <p align="center">
   <b>Robot manipulador PRPRRR de 6 grados de libertad para mover cajas en almacenes</b><br>
   Grado en Robótica · Escola Politécnica Superior de Enxeñaría (EPSE) · USC<br>
-  Asignatura: <a href="https://www.usc.gal/es/estudios/grados/ingenieria-arquitectura/grado-robotica-2a-edicion/20262027/fisica-ii-19943-19039-11-105693">Física II</a> (curso 2023/2024)
+  Asignatura: <a href="https://www.usc.gal/es/estudios/grados/ingenieria-arquitectura/grado-robotica-2a-edicion/20232024/fisica-ii-19943-19039-11-105693">Física II</a> (curso 2023/2024)
 </p>
 
 <div align="center">
@@ -18,7 +27,7 @@
 
 ---
 
-## Descripción
+## 🤖 Descripción
 
 Proyecto de la asignatura **Física II** del Grado en Robótica.
 
@@ -33,7 +42,7 @@ El **Cajineitor 3000** es un robot pensado para **colocar y retirar cajas de las
   <img src="assets/simulacion_urdf.gif" alt="El modelo URDF moviendo sus articulaciones" width="400">
 </p>
 
-## Cinemática del robot
+## 🧮 Cinemática del robot
 
 El robot tiene **6 grados de libertad**: dos articulaciones prismáticas y cuatro de revolución, en la secuencia **P-R-P-R-R-R**.
 
@@ -64,7 +73,7 @@ Con la fórmula de Grübler (*m* = 6, *N* = 7 eslabones, *J* = 6 articulaciones 
 
 Cada análisis se explica en la [documentación técnica](documentacion.md).
 
-## Análisis de errores y posibles mejoras
+## 🔍 Análisis de errores y posibles mejoras
 
 Al revisar el código ahora, con más perspectiva, hemos encontrado varios fallos en el modelado. Los más importantes:
 
@@ -74,13 +83,13 @@ Al revisar el código ahora, con más perspectiva, hemos encontrado varios fallo
 
 Cada fallo está explicado, junto con cómo corregirlo y otras mejoras, en [análisis de errores y mejoras](analisis_y_mejoras.md). El código se ha dejado tal y como se entregó.
 
-## Del boceto al robot
+## 🧱 Del boceto al robot
 
 | Diseño conceptual | Boceto con cotas | Render acotado | Modelo URDF |
 |---|---|---|---|
 | ![Diseño conceptual](assets/diseno_conceptual.jpg) | ![Boceto en el cuaderno](assets/boceto_cuaderno.jpg) | ![Render con cotas](assets/render_acotado.png) | ![Modelo URDF en el visor](resultados/singularidades/visor_T4.png) |
 
-## Estructura del repositorio
+## 📁 Estructura del repositorio
 
 ```txt
 Cajineitor-3000/
@@ -95,7 +104,7 @@ Cajineitor-3000/
 └── docs/                   → Memoria, propuesta inicial y presentación
 ```
 
-## Cómo usarlo
+## 🚀 Cómo usarlo
 
 1. Instala **Python 3** y las dependencias:
 
@@ -119,13 +128,17 @@ Cajineitor-3000/
 
 Hay más detalles en [`codigo/README.md`](codigo/README.md).
 
-## Equipo
+## 👥 Equipo
 
 | Integrante |
 |---|
 | **Carmen Sestelo Arias** · [@carmensesteloarias](https://github.com/carmensesteloarias) |
 | **Noelia Castro Rodríguez** · [@liln0e](https://github.com/liln0e) |
 
-## Licencia
+## 📜 Licencia
 
 Proyecto académico publicado bajo la [licencia MIT](./LICENSE).
+
+<p align="center">
+  <img src="assets/footer.svg" alt="" width="100%">
+</p>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Cajineitor 3000: Robot manipulador de 6 GDL para almacenes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1029"/><stop offset="0.55" stop-color="#3b1a5c"/><stop offset="1" stop-color="#7a2a6e"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c77dff"/><stop offset="1" stop-color="#ff7ab6"/>
+    </linearGradient>
+    <style>
+      .t{font-family:'Segoe UI',-apple-system,Helvetica,Arial,sans-serif}
+      .s{animation:tw 3s ease-in-out infinite}.s2{animation-delay:1s}.s3{animation-delay:2s}
+      @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+      .anim{animation:slide 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+      @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+      @keyframes rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+      @keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(-40px)}}
+      @media (prefers-reduced-motion: reduce){.s,.anim{animation:none}}
+    </style>
+  </defs>
+  <rect width="1200" height="300" rx="22" fill="url(#bg)"/>
+  <g fill="#ffd1ea">
+    <circle class="s" cx="700" cy="48" r="2.4"/><circle class="s s2" cx="1150" cy="60" r="2"/>
+    <circle class="s s3" cx="660" cy="250" r="2"/><circle class="s" cx="1130" cy="262" r="2.4"/>
+    <circle class="s s2" cx="760" cy="150" r="1.8"/>
+  </g>
+  <text class="t" x="66" y="130" font-size="64" font-weight="700" fill="url(#txt)">Cajineitor 3000</text>
+  <text class="t" x="68" y="180" font-size="25" fill="#efe6ff">Robot manipulador de 6 GDL para almacenes</text>
+  <text class="t" x="68" y="224" font-size="19" fill="#cdb8ef">URDF · cinemática directa e inversa · Python · SymPy · Blender</text>
+  <g transform="translate(840 55)"><g transform="scale(9)"><rect x="0" y="22" width="30" height="1" fill="#ffd1ea"/></g><g class="anim"><g transform="scale(9)"><rect x="2" y="19" width="8" height="3" fill="#9d4edd"/><rect x="5" y="6" width="2" height="13" fill="#c77dff"/><rect x="4" y="5" width="4" height="2" fill="#ff7ab6"/><rect x="7" y="5" width="10" height="2" fill="#c77dff"/><rect x="16" y="4" width="2" height="4" fill="#ff7ab6"/><rect x="18" y="3" width="1" height="2" fill="#ffd1ea"/><rect x="18" y="7" width="1" height="2" fill="#ffd1ea"/><rect x="21" y="9" width="6" height="6" fill="#c9893a"/><rect x="22" y="10" width="4" height="1" fill="#e8b46a"/></g></g></g>
+</svg>
