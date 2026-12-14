@@ -13,7 +13,7 @@
       .anim{animation:slide 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
       @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
       @keyframes rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-      @keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(-40px)}}
+      @keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(27px)}}
       @media (prefers-reduced-motion: reduce){.s,.anim{animation:none}}
     </style>
   </defs>
@@ -26,5 +26,5 @@
   <text class="t" x="66" y="130" font-size="64" font-weight="700" fill="url(#txt)">Cajineitor 3000</text>
   <text class="t" x="68" y="180" font-size="25" fill="#efe6ff">Robot manipulador de 6 GDL para almacenes</text>
   <text class="t" x="68" y="224" font-size="19" fill="#cdb8ef">URDF · cinemática directa e inversa · Python · SymPy · Blender</text>
-  <g transform="translate(840 55)"><g transform="scale(9)"><rect x="0" y="22" width="30" height="1" fill="#ffd1ea"/></g><g class="anim"><g transform="scale(9)"><rect x="2" y="19" width="8" height="3" fill="#9d4edd"/><rect x="5" y="6" width="2" height="13" fill="#c77dff"/><rect x="4" y="5" width="4" height="2" fill="#ff7ab6"/><rect x="7" y="5" width="10" height="2" fill="#c77dff"/><rect x="16" y="4" width="2" height="4" fill="#ff7ab6"/><rect x="18" y="3" width="1" height="2" fill="#ffd1ea"/><rect x="18" y="7" width="1" height="2" fill="#ffd1ea"/><rect x="21" y="9" width="6" height="6" fill="#c9893a"/><rect x="22" y="10" width="4" height="1" fill="#e8b46a"/></g></g></g>
+  <g transform="translate(840 55)"><g transform="scale(9)"><rect x="0" y="22" width="30" height="1" fill="#ffd1ea"/></g><g class="anim"><g transform="scale(9)"><rect x="2" y="19" width="8" height="3" fill="#9d4edd"/><rect x="5" y="6" width="2" height="13" fill="#c77dff"/><rect x="4" y="5" width="4" height="2" fill="#ff7ab6"/><rect x="7" y="5" width="10" height="2" fill="#c77dff"/><rect x="16" y="4" width="2" height="4" fill="#ff7ab6"/><rect x="18" y="3" width="1" height="2" fill="#ffd1ea"/><rect x="18" y="7" width="1" height="2" fill="#ffd1ea"/><rect x="21" y="3" width="6" height="6" fill="#c9893a"/><rect x="22" y="4" width="4" height="1" fill="#e8b46a"/></g></g></g>
 </svg>
