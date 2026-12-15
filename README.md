@@ -138,7 +138,7 @@ Hay más detalles en [`codigo/README.md`](codigo/README.md).
 | Integrante |
 |---|
 | **Carmen Sestelo Arias** · [@carmensesteloarias](https://github.com/carmensesteloarias) |
-| **Noelia Castro** · [@liln0e](https://github.com/liln0e) |
+| **Noelia Castro Rodríguez** · [@liln0e](https://github.com/liln0e) |
 
 ## 📜 Licencia
 
