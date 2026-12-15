@@ -82,24 +82,26 @@ Y hay fallos en la línea de comandos que afectan ya ahora, aunque el bucle no i
 
 `configuraciones_singulares.py` calcula el determinante de la jacobiana simbólica y obtiene **0** de forma idéntica, sin depender de los ángulos. Evaluando la *J* del script en 50 configuraciones aleatorias, su **rango es 3** en todas.
 
-La causa está en los puntos 1 y 5: las dos prismáticas modeladas como giros y las longitudes casi nulas hacen que varias columnas sean dependientes. Por eso el mensaje «es una configuración singular» se imprime siempre, sin comprobar nada.
+La causa está en cómo se construyen los ejes: la columna se modela como un giro sobre el mismo eje *z* que la base (punto 1), y las «longitudes» se calculan restando el `origin` de uniones consecutivas, que son relativos a su padre; dos de ellas salen 0, así que el hombro, el codo y la muñeca pasan por el mismo punto y sus columnas son idénticas. El factor de escala (punto 5) no cambia el rango: con `scalefactor = 1` sigue siendo 3. Por eso el mensaje «es una configuración singular» se imprime siempre, sin comprobar nada.
 
 Pero, aunque se corrigiera el script, det(*J*) **seguiría saliendo 0 en cualquier configuración**, y esta vez no por un fallo del código, sino por el propio diseño del robot (punto 9). Con el modelo correcto, el rango de *J* es como mucho 5, así que el determinante no sirve para detectar singularidades.
 
-**Corrección:** con la jacobiana bien construida (puntos 1 y 5), estudiar dónde baja el rango **de 5**, con el rango numérico (`np.linalg.matrix_rank`) o con el menor valor singular no nulo, en vez de usar el determinante e imprimir la conclusión fija. Con el modelo correcto lo hemos comprobado numéricamente:
+**Corrección:** con la jacobiana bien construida (con los ejes de la documentación técnica), estudiar dónde baja el rango **de 5**, con el rango numérico (`np.linalg.matrix_rank`) o con el menor valor singular no nulo, en vez de usar el determinante e imprimir la conclusión fija. Con el modelo correcto lo hemos comprobado numéricamente:
 
 - Con el **giro de la base a 0 (o ±π)**, el rango baja a **4**, porque el carril se mueve entonces en el mismo plano que el brazo.
 - Con la base a 0,7 rad, recorriendo una malla de 9 × 9 × 9 posturas del hombro, el codo y la muñeca (con la columna recogida y extendida), el rango es 5 en todas, incluido el brazo totalmente estirado. La columna telescópica compensa la dirección que se pierde al alinear los tres giros.
 
 ## 5. Factor de escala de 0,001
 
-`configuraciones_singulares.py` multiplica las longitudes por `scalefactor = 0.001`, pero `robot.yaml` ya está en **metros**. Las distancias pasan a ser de milímetros, que es por lo que salen valores de `0.001` en la jacobiana de la memoria.
+`configuraciones_singulares.py` multiplica las longitudes por `scalefactor = 0.001`, pero `robot.yaml` ya está en **metros**. Las distancias quedan 1000 veces más pequeñas (0,5 m pasa a 0,0005 m), que es por lo que salen valores de `0.001` en la jacobiana de la memoria.
 
 **Corrección:** quitar el factor de escala, o ponerlo a 1.
 
 ## 6. Jacobiana con 9 columnas
 
 `jacobiana.py` recorre **todas** las uniones de `robot.yaml`, incluidas las 3 fijas (`base_circular_to_articulacion_1` y los dos ganchos de la pinza), y les pone un eje nulo. La matriz que sale es de **6×9**, con columnas de ceros, en vez de 6×6.
+
+Además, el primer punto *q* lo toma del `origin` **visual** de `base_fija` (0, 0, 0,35) en vez del `origin` de la unión `base_fija_to_base_movil` (−1,15, 0, 0). Con todas las articulaciones a 0, la columna del hombro sale (0, 1, 0, −1,65, 0, 0) en vez de (0, 1, 0, −1,3, 0, −1,15).
 
 **Corrección:** filtrar las uniones con `type in ('revolute', 'prismatic')`, como ya hace `configuraciones_singulares.py`.
 

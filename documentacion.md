@@ -151,7 +151,7 @@ La cinemática directa calcula la **posición y la orientación del extremo** (T
 
 Las coordenadas articulares se dan en **grados** y separadas por **espacios** (`-j "0 1 0 0 1 0"`), y el script las pasa todas a radianes, también las de las prismáticas ([punto 1 del análisis](analisis_y_mejoras.md#1-articulaciones-prismáticas-tratadas-como-de-revolución)).
 
-Los ángulos de Euler siguen la convención **ZYX** (*roll*, *pitch*, *yaw*, o RPY) sobre ejes fijos: *R* = R<sub>z</sub>(ψ)·R<sub>y</sub>(θ)·R<sub>x</sub>(φ), y el script los muestra en el orden (φ, θ, ψ), es decir, el giro alrededor de *x*, de *y* y de *z*. Es la misma convención que usa `getT()` en la cinemática inversa.
+Los ángulos de Euler siguen la convención **ZYX** sobre ejes móviles, que equivale a **XYZ** sobre ejes fijos (*roll*, *pitch*, *yaw*, o RPY): *R* = R<sub>z</sub>(ψ)·R<sub>y</sub>(θ)·R<sub>x</sub>(φ), y el script los muestra en el orden (φ, θ, ψ), es decir, el giro alrededor de *x*, de *y* y de *z*. Es la misma convención que usa `getT()` en la cinemática inversa.
 
 | `-j "0 1 0 0 1 0"` | `-j "0.4 0.4 0.4 -0.4 -0.4 -0.4"` |
 |---|---|
