@@ -122,13 +122,13 @@ Una configuración singular es una postura en la que el robot pierde grados de l
 
 Los elipsoides muestran en qué direcciones el extremo del robot se mueve con más facilidad (**manipulabilidad**) y en cuáles hace fuerza con más eficacia (**fuerza**). Son dos elipsoides inversos: el robot hace más fuerza justo en las direcciones en las que se mueve con más dificultad.
 
-[`manipulabilidad_fuerza.py`](codigo/manipulabilidad_fuerza.py) transforma una circunferencia de velocidades articulares con *J*, para obtener velocidades lineales y angulares, y con (*J*ᵀ)⁻¹, para obtener fuerzas y momentos. Después dibuja sus proyecciones en los planos XY, YZ y XZ, en tres configuraciones:
+[`manipulabilidad_fuerza.py`](codigo/manipulabilidad_fuerza.py) transforma una circunferencia de velocidades articulares con *J*, para obtener velocidades lineales y angulares, y con (*J*ᵀ)⁻¹ (en la práctica, la pseudoinversa, porque la *J* del script es singular), para obtener fuerzas y momentos. Después dibuja sus proyecciones en los planos XY, YZ y XZ, en tres configuraciones:
 
 | Configuración | Vel. lineal | Vel. angular | Fuerza | Momento |
 |---|---|---|---|---|
-| **1** · t = (0; 0,6; 1,3; −0,8; 0,3; 0) | ![](resultados/manipulabilidad/Grafica_Vel_Li_1.png) | ![](resultados/manipulabilidad/Grafica_Vel_An_1.png) | ![](resultados/manipulabilidad/Grafica_Fuerza_1.png) | ![](resultados/manipulabilidad/Grafica_Momento_1.png) |
-| **2** · t = (0; −0,1; 0; −0,3; 0,9; 0) | ![](resultados/manipulabilidad/Grafica_Vel_Li_2.png) | ![](resultados/manipulabilidad/Grafica_Vel_An_2.png) | ![](resultados/manipulabilidad/Grafica_Fuerza_2.png) | ![](resultados/manipulabilidad/Grafica_Momento_2.png) |
-| **3** · t = (0; −0,8; 0,2; −0,3; 0,9; 0,4) | ![](resultados/manipulabilidad/Grafica_Vel_Li_3.png) | ![](resultados/manipulabilidad/Grafica_Vel_An_3.png) | ![](resultados/manipulabilidad/Grafica_Fuerza_3.png) | ![](resultados/manipulabilidad/Grafica_Momento_3.png) |
+| **1** · t = (0; 0,6; 1,3; −0,8; 0,3; 0) | ![Proyecciones de velocidad lineal en XY, YZ y XZ, configuración 1](resultados/manipulabilidad/Grafica_Vel_Li_1.png) | ![Proyecciones de velocidad angular en XY, YZ y XZ, configuración 1](resultados/manipulabilidad/Grafica_Vel_An_1.png) | ![Proyecciones de fuerza en XY, YZ y XZ, configuración 1](resultados/manipulabilidad/Grafica_Fuerza_1.png) | ![Proyecciones de momento en XY, YZ y XZ, configuración 1](resultados/manipulabilidad/Grafica_Momento_1.png) |
+| **2** · t = (0; −0,1; 0; −0,3; 0,9; 0) | ![Proyecciones de velocidad lineal en XY, YZ y XZ, configuración 2](resultados/manipulabilidad/Grafica_Vel_Li_2.png) | ![Proyecciones de velocidad angular en XY, YZ y XZ, configuración 2](resultados/manipulabilidad/Grafica_Vel_An_2.png) | ![Proyecciones de fuerza en XY, YZ y XZ, configuración 2](resultados/manipulabilidad/Grafica_Fuerza_2.png) | ![Proyecciones de momento en XY, YZ y XZ, configuración 2](resultados/manipulabilidad/Grafica_Momento_2.png) |
+| **3** · t = (0; −0,8; 0,2; −0,3; 0,9; 0,4) | ![Proyecciones de velocidad lineal en XY, YZ y XZ, configuración 3](resultados/manipulabilidad/Grafica_Vel_Li_3.png) | ![Proyecciones de velocidad angular en XY, YZ y XZ, configuración 3](resultados/manipulabilidad/Grafica_Vel_An_3.png) | ![Proyecciones de fuerza en XY, YZ y XZ, configuración 3](resultados/manipulabilidad/Grafica_Fuerza_3.png) | ![Proyecciones de momento en XY, YZ y XZ, configuración 3](resultados/manipulabilidad/Grafica_Momento_3.png) |
 
 Interpretación de la memoria, para la configuración 1:
 
@@ -136,6 +136,8 @@ Interpretación de la memoria, para la configuración 1:
 - **Velocidad angular:** en XY e YZ es mayor sobre el eje de cada recta. En XZ ocupa toda el área de la elipse.
 - **Momento:** en XY sigue la dirección de la recta. En YZ el robot genera momentos en toda el área de la elipse, y en XZ los genera mejor en la dirección del eje mayor.
 - **Fuerza:** no hay fuerza en YZ. En XY y XZ la fuerza se aplica mejor en la dirección de la recta, con la misma amplitud en los dos planos.
+
+> Nota de la revisión: la proyección en YZ no es nula, sino un segmento corto de ±0,3 sobre *Y* que queda tapado por la recta de XZ.
 
 > Muchas proyecciones salen como rectas porque el script solo mueve dos articulaciones. Se explica en el [punto 7 del análisis](analisis_y_mejoras.md#7-elipsoides-calculados-con-solo-dos-articulaciones). Además, en las 12 gráficas el **eje horizontal está invertido** (va de positivo a negativo), porque el script usa `plt.xlim(left=lim, right=-lim)` ([punto 10](analisis_y_mejoras.md#10-detalles-menores)).
 

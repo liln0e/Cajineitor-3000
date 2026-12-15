@@ -36,7 +36,7 @@ El robot tiene dos prismáticas: el **carril** (eje *x*) y la **columna telescó
 - En `problema_cinematico_directo.py`, el carril usa `w = [1, 0, 0]` como si fuera de revolución, y la columna usa `w = [0, 0, 0]`. Con ese eje nulo, la columna **no hace nada**. Comprobado: `-j "0 0 0 0 0 0"` y `-j "0 0 90 0 0 0"` dan el mismo TCP.
 - `problema_cinematico_directo.py` pasa **todas** las coordenadas de grados a radianes, también las de las articulaciones prismáticas, que van en metros.
 
-**Corrección:** para las articulaciones con `type: prismatic` en `robot.yaml`, usar `S = (0, 0, 0, vx, vy, vz)` y una exponencial de traslación pura, y no convertir esa coordenada a radianes.
+**Corrección propuesta (no aplicada al código):** para las articulaciones con `type: prismatic` en `robot.yaml`, usar `S = (0, 0, 0, vx, vy, vz)` y una exponencial de traslación pura, y no convertir esa coordenada a radianes.
 
 ## 2. La geometría de la cinemática directa no coincide con el robot
 
@@ -44,7 +44,7 @@ En `problema_cinematico_directo.py`, los vectores `q` se construyen todos sobre 
 
 Según `robot.yaml`, el brazo está vertical sobre la base móvil, y en reposo la pinza debería estar en *x* ≈ −1,15 m (inicio del carril) y *z* ≈ 2,3 m. Además, el robot mide 3 m de carril y unos 2 m de brazo, así que un TCP a 5,7 m de altura no es alcanzable.
 
-**Corrección:** calcular `M` y los puntos `q` de cada eje a partir de los `origin` de las articulaciones de `robot.yaml`, encadenándolos desde la base hasta la pinza.
+**Corrección propuesta (no aplicada al código):** calcular `M` y los puntos `q` de cada eje a partir de los `origin` de las articulaciones de `robot.yaml`, encadenándolos desde la base hasta la pinza.
 
 ## 3. La cinemática inversa no itera
 
@@ -76,7 +76,7 @@ Y hay fallos en la línea de comandos que afectan ya ahora, aunque el bucle no i
 - El objetivo por defecto, posición (5,746; 0,088; 5,637) y ángulos (0; 0,9737; 0,9738), es la salida de `problema_cinematico_directo.py -j "0 1 0 0 1 0"` (el ejemplo de la documentación), que da exactamente ese TCP y unos ángulos de Euler de (0; 0,9738; 0,9739) **grados**. O sea, que los ángulos se copiaron en grados y `getT()` los interpreta como radianes (unos 56°). Además, ese TCP sale del modelo erróneo del punto 2, así que no es alcanzable por el robot real.
 - Los formatos de entrada no son los mismos que en la cinemática directa: aquí los valores van separados por **comas** y las articulaciones en **radianes** (`-j 0.4,0.4,0.4,-0.4,-0.4,-0.4`), mientras que `problema_cinematico_directo.py` los quiere separados por **espacios** y en **grados**.
 
-**Corrección:** en cada iteración, calcular `current_transform` con la cinemática directa de las `thetas` actuales (por ejemplo, `FKinSpace(M, S, thetas)`). El error es `MatrixLog6(inv(current_transform) @ T_objetivo)`, y las `thetas` se actualizan con la pseudoinversa de la jacobiana **del cuerpo**, que es el algoritmo de Newton-Raphson de *Modern Robotics*, cap. 6. Hay que corregir antes `adjoint()`, `MatrixLog6()` y `getS()`, usar `-o` y `-e` como tolerancias de orientación y posición por separado, y no normalizar las coordenadas prismáticas. Como el robot tiene como mucho 5 direcciones independientes (punto 9), un objetivo con una orientación arbitraria en general no tiene solución exacta, y la pseudoinversa dará la de mínimos cuadrados.
+**Corrección propuesta (no aplicada al código):** en cada iteración, calcular `current_transform` con la cinemática directa de las `thetas` actuales (por ejemplo, `FKinSpace(M, S, thetas)`). El error es `MatrixLog6(inv(current_transform) @ T_objetivo)`, y las `thetas` se actualizan con la pseudoinversa de la jacobiana **del cuerpo**, que es el algoritmo de Newton-Raphson de *Modern Robotics*, cap. 6. Hay que corregir antes `adjoint()`, `MatrixLog6()` y `getS()`, usar `-o` y `-e` como tolerancias de orientación y posición por separado, y no normalizar las coordenadas prismáticas. Como el robot tiene como mucho 5 direcciones independientes (punto 9), un objetivo con una orientación arbitraria en general no tiene solución exacta, y la pseudoinversa dará la de mínimos cuadrados.
 
 ## 4. El análisis de singularidades da det(*J*) = 0 en cualquier configuración
 
@@ -86,7 +86,7 @@ La causa está en cómo se construyen los ejes: la columna se modela como un gir
 
 Pero, aunque se corrigiera el script, det(*J*) **seguiría saliendo 0 en cualquier configuración**, y esta vez no por un fallo del código, sino por el propio diseño del robot (punto 9). Con el modelo correcto, el rango de *J* es como mucho 5, así que el determinante no sirve para detectar singularidades.
 
-**Corrección:** con la jacobiana bien construida (con los ejes de la documentación técnica), estudiar dónde baja el rango **de 5**, con el rango numérico (`np.linalg.matrix_rank`) o con el menor valor singular no nulo, en vez de usar el determinante e imprimir la conclusión fija. Con el modelo correcto lo hemos comprobado numéricamente:
+**Corrección propuesta (no aplicada al código):** con la jacobiana bien construida (con los ejes de la documentación técnica), estudiar dónde baja el rango **de 5**, con el rango numérico (`np.linalg.matrix_rank`) o con el menor valor singular no nulo, en vez de usar el determinante e imprimir la conclusión fija. Con el modelo correcto lo hemos comprobado numéricamente:
 
 - Con el **giro de la base a 0 (o ±π)**, el rango baja a **4**, porque el carril se mueve entonces en el mismo plano que el brazo.
 - Con la base a 0,7 rad, recorriendo una malla de 9 × 9 × 9 posturas del hombro, el codo y la muñeca (con la columna recogida y extendida), el rango es 5 en todas, incluido el brazo totalmente estirado. La columna telescópica compensa la dirección que se pierde al alinear los tres giros.
@@ -95,7 +95,7 @@ Pero, aunque se corrigiera el script, det(*J*) **seguiría saliendo 0 en cualqui
 
 `configuraciones_singulares.py` multiplica las longitudes por `scalefactor = 0.001`, pero `robot.yaml` ya está en **metros**. Las distancias quedan 1000 veces más pequeñas (0,5 m pasa a 0,0005 m), que es por lo que salen valores de `0.001` en la jacobiana de la memoria.
 
-**Corrección:** quitar el factor de escala, o ponerlo a 1.
+**Corrección propuesta (no aplicada al código):** quitar el factor de escala, o ponerlo a 1.
 
 ## 6. Jacobiana con 9 columnas
 
@@ -103,7 +103,7 @@ Pero, aunque se corrigiera el script, det(*J*) **seguiría saliendo 0 en cualqui
 
 Además, el primer punto *q* lo toma del `origin` **visual** de `base_fija` (0, 0, 0,35) en vez del `origin` de la unión `base_fija_to_base_movil` (−1,15, 0, 0). Con todas las articulaciones a 0, la columna del hombro sale (0, 1, 0, −1,65, 0, 0) en vez de (0, 1, 0, −1,3, 0, −1,15).
 
-**Corrección:** filtrar las uniones con `type in ('revolute', 'prismatic')`, como ya hace `configuraciones_singulares.py`.
+**Corrección propuesta (no aplicada al código):** filtrar las uniones con `type in ('revolute', 'prismatic')`, como ya hace `configuraciones_singulares.py`.
 
 ## 7. Elipsoides calculados con solo dos articulaciones
 
@@ -120,7 +120,7 @@ Además:
 - Las longitudes están escritas a mano. Una de ellas, la base fija de 3 m, se usa como una **altura** (`q = [0, 0, 3]`), cuando en realidad es el largo del carril.
 - No se separa la parte lineal de la angular antes de dibujar.
 
-**Corrección:** usar la descomposición de la jacobiana:
+**Corrección propuesta (no aplicada al código):** usar la descomposición de la jacobiana:
 
 - El elipsoide de manipulabilidad lineal sale de los autovalores y autovectores de *J*<sub>v</sub>·*J*<sub>v</sub>ᵀ: los semiejes miden √λᵢ.
 - El elipsoide de fuerza sale de (*J*<sub>v</sub>·*J*<sub>v</sub>ᵀ)⁻¹: los semiejes miden 1/√λᵢ.
@@ -140,7 +140,7 @@ Cada script tiene su propia copia de las medidas del robot, y las copias no coin
 
 Si se cambia el diseño en `robot.yaml`, los resultados dejan de corresponder al robot.
 
-**Corrección:** crear un módulo común, por ejemplo `modelo.py`, que lea `robot.yaml` y devuelva `M` y la lista de ejes `S`. Todos los scripts lo importarían.
+**Corrección propuesta (no aplicada al código):** crear un módulo común, por ejemplo `modelo.py`, que lea `robot.yaml` y devuelva `M` y la lista de ejes `S`. Todos los scripts lo importarían.
 
 ## 9. El extremo tiene como mucho 5 direcciones independientes
 
@@ -156,7 +156,7 @@ Consecuencias:
 - Los **6 GDL** que da la fórmula de Grübler son grados de libertad de **movilidad** del mecanismo, no del espacio de la tarea: el robot tiene 6 articulaciones, pero hay una dirección redundante (la columna y los tres giros dentro del plano) y otra que no se puede conseguir.
 - La cinemática inversa no tiene solución exacta para una orientación cualquiera del extremo (punto 3).
 
-**Corrección:** añadir una **articulación de giro en la muñeca** (*roll*), alrededor del eje de la pinza. Lo hemos comprobado añadiendo al modelo un séptimo eje de revolución en *z* en el origen de la pinza: *J* (6 × 7) pasa a tener rango 6 en 500 configuraciones aleatorias.
+**Corrección propuesta (no aplicada al código):** añadir una **articulación de giro en la muñeca** (*roll*), alrededor del eje de la pinza. Lo hemos comprobado añadiendo al modelo un séptimo eje de revolución en *z* en el origen de la pinza: *J* (6 × 7) pasa a tener rango 6 en 500 configuraciones aleatorias.
 
 ## 10. Detalles menores
 

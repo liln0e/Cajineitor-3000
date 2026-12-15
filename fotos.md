@@ -64,4 +64,4 @@ Render frontal en Blender con las cotas: carril de 3 m, base móvil de 0,7 m y c
 |---|---|---|
 | ![Visor T3](resultados/singularidades/visor_T3.png) | ![Visor T4](resultados/singularidades/visor_T4.png) | ![Visor T5](resultados/singularidades/visor_T5.png) |
 
-El modelo en el visor URDF, con los colores de `robot.yaml`: base azul, base giratoria roja y tramos del brazo amarillo, verde, morado y blanco.
+El modelo en el visor URDF, con los colores de `robot.yaml`: base azul, base giratoria roja, tramos del brazo amarillo, verde, morado y naranja, pinza blanca y ganchos negros.
